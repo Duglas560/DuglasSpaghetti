@@ -680,14 +680,14 @@ void OLakitu::func_8007A060(s32 objectIndex, s32 playerIndex) {
 
     u8* tlut = (u8*) LOAD_ASSET_RAW(common_tlut_lakitu_second_lap);
 
-    init_texture_object(objectIndex, tlut, sLakituSecondLapTextures, 0x48U, (u16) 0x00000038);
+    init_texture_object(objectIndex, tlut, sLakituSecondLapTextures, 0x48U, 0x38);
     object = &gObjectList[objectIndex];
     object->activeTexture = *gObjectList[objectIndex].textureList;
     object->vertex = fixed_common_vtx_also_lakitu;
     object->pos[2] = 5000.0f;
     object->pos[1] = 5000.0f;
     object->pos[0] = 5000.0f;
-    object->sizeScaling = 0.15f;
+    object->sizeScaling = 2.15f;
     clear_object_flag(objectIndex, 0x00000010);
     func_80086F10(objectIndex, 5, &D_800E694C);
     object_next_state(objectIndex);

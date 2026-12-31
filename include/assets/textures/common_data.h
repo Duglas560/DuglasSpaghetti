@@ -39,11 +39,11 @@ static const ALIGN_ASSET(2) char common_texture_hud_123[] = "__OTR__textures/com
 
 static const ALIGN_ASSET(2) char common_texture_hud_lap_time[] = "__OTR__textures/common_data/common_texture_hud_lap_time";
 
-static const ALIGN_ASSET(2) char common_texture_hud_lap_1_on_3[] = "__OTR__textures/common_data/common_texture_hud_lap_1_on_3";
+static const ALIGN_ASSET(2) char common_texture_hud_lap_1_on_3[] = "__OTR__textures/common_data/common_texture_hud_lap_1_on_3_c";
 
-static const ALIGN_ASSET(2) char common_texture_hud_lap_2_on_3[] = "__OTR__textures/common_data/common_texture_hud_lap_2_on_3";
+static const ALIGN_ASSET(2) char common_texture_hud_lap_2_on_3[] = "__OTR__textures/common_data/common_texture_hud_lap_2_on_3_c";
 
-static const ALIGN_ASSET(2) char common_texture_hud_lap_3_on_3[] = "__OTR__textures/common_data/common_texture_hud_lap_3_on_3";
+static const ALIGN_ASSET(2) char common_texture_hud_lap_3_on_3[] = "__OTR__textures/common_data/common_texture_hud_lap_3_on_3_c";
 
 static const ALIGN_ASSET(2) char common_texture_hud_total_time[] = "__OTR__textures/common_data/common_texture_hud_total_time";
 

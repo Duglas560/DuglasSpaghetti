@@ -8078,7 +8078,7 @@ void render_lap_time(s32 lapNumber, s32 column, s32 row) {
     char sp34[3];
     MenuItem* temp_v0_2;
 
-    if (lapNumber < 3) {
+    if (lapNumber < gTotalLaps) {
         time = playerHUD[PLAYER_ONE].lapDurations[lapNumber];
         set_text_color(TEXT_RED);
     } else {

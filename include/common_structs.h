@@ -450,8 +450,9 @@ typedef struct {
             /* 0x14 */ u32 lap1CompletionTime;
             /* 0x18 */ u32 lap2CompletionTime;
             /* 0x1C */ u32 lap3CompletionTime;
+            u32 lap4CompletionTime;
         };
-        u32 lapCompletionTimes[3];
+        u32 lapCompletionTimes[4];
     };
     // Time each lap took to complete
     union {
@@ -459,8 +460,9 @@ typedef struct {
             /* 0x20 */ u32 lap1Duration;
             /* 0x24 */ u32 lap2Duration;
             /* 0x28 */ u32 lap3Duration;
+            u32 lap4Duration;
         };
-        u32 lapDurations[3];
+        u32 lapDurations[4];
     };
     // Integer parts of the player's X/Y/X coordinates
     /* 0x2C */ s32 posXInt;

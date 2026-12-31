@@ -13,6 +13,7 @@
 #include "code_80057C60.h"
 #include "main.h"
 #include "racing/actors.h"
+#include "racing/race_logic.h"
 #include "code_800029B0.h"
 #include "racing/memory.h"
 #include <defines.h>
@@ -851,7 +852,7 @@ void func_80059358(void) {
 void render_hud_2p_horizontal_player_two_horizontal_player_one(void) {
     if (gHUDDisable == 0) {
         render_hud_timer(PLAYER_ONE);
-        if (playerHUD[PLAYER_ONE].lapCount != 3) {
+        if (playerHUD[PLAYER_ONE].lapCount != gTotalLaps) {
             draw_hud_2d_texture_32x8(playerHUD[PLAYER_ONE].lapX, playerHUD[PLAYER_ONE].lapY,
                                      (u8*) common_texture_hud_lap); // draw the lap word
             draw_lap_count(playerHUD[PLAYER_ONE].lapX + 0xC, playerHUD[PLAYER_ONE].lapY - 4,
@@ -867,7 +868,7 @@ void func_800593F0(void) {
 void render_hud_2p_horizontal_player_two(void) {
     if (gHUDDisable == 0) {
         render_hud_timer(PLAYER_TWO);
-        if (playerHUD[PLAYER_TWO].lapCount != 3) {
+        if (playerHUD[PLAYER_TWO].lapCount != gTotalLaps) {
             draw_hud_2d_texture_32x8(playerHUD[PLAYER_TWO].lapX, playerHUD[PLAYER_TWO].lapY,
                                      (u8*) common_texture_hud_lap);
             draw_lap_count(playerHUD[PLAYER_TWO].lapX + 0xC, playerHUD[PLAYER_TWO].lapY - 4,
@@ -1274,7 +1275,7 @@ void func_8005A14C(s32 playerId) {
         } else {
             gObjectList[objectIndex].primAlpha = 0x00FF;
         }
-        if (lapCount >= 3) {
+        if (lapCount >= gTotalLaps) {
             gObjectList[objectIndex].direction_angle[2] = 0;
             gObjectList[objectIndex].direction_angle[1] = 0;
             gObjectList[objectIndex].direction_angle[0] = 0;
@@ -2302,10 +2303,10 @@ void func_8005CB60(s32 playerId, s32 lapCount) {
             }
             playerHUD[playerId].someTimer1 = playerHUD[playerId].lapDurations[*huh];
             playerHUD[playerId].blinkTimer = 0x003C;
-            if (lapCount == 3) {
+            if (lapCount == gTotalLaps) {
                 playerHUD[playerId].someTimer = playerHUD[playerId].lapCompletionTimes[*huh];
             }
-            if (gModeSelection == (s32) 1) {
+            if (gModeSelection == (s32) TIME_TRIALS) {
                 if (D_80165638 >= playerHUD[playerId].someTimer1) {
                     if (D_80165638 != playerHUD[playerId].someTimer1) {
                         D_80165658[0] = D_80165658[1] = 0;
@@ -2315,7 +2316,7 @@ void func_8005CB60(s32 playerId, s32 lapCount) {
                     D_80165658[lapCount - 1] = 1;
                     D_801657E3 = 1;
                 }
-                if ((lapCount == 3) && ((u32) playerHUD[playerId].someTimer < (u32) D_80165648)) {
+                if ((lapCount == gTotalLaps) && ((u32) playerHUD[playerId].someTimer < (u32) D_80165648)) {
                     D_801657E5 = 1;
                 }
             }
@@ -2324,50 +2325,46 @@ void func_8005CB60(s32 playerId, s32 lapCount) {
                 *huh = D_8018D320 - 1;
             }
             *huhthedeuce += 1;
+            // Agregar aqui funcion que cambie los datos de la variable que guarda las texturas de lakitu
             if (1) {}
-            switch (*huhthedeuce) { /* switch 1; irregular */
-                case 0:             /* switch 1 */
-                    break;
-                case 1:                                   /* switch 1 */
-                    CM_ActivateSecondLapLakitu(playerId); // func_80079084(playerId);
-                    func_800C9060(playerId, SOUND_ARG_LOAD(0x19, 0x00, 0xF0, 0x15));
-                    if ((IsLuigiRaceway()) && (D_80165898 == 0) && (gModeSelection != (s32) TIME_TRIALS)) {
-                        D_80165898 = 1;
+            s32 finalLap = gTotalLaps - 1;
+            if (*huhthedeuce >= gTotalLaps) {
+                if ((D_8018D114 == 0) || (D_8018D114 == 1)) {
+                    gHUDModes = 0;
+                    D_801657E6 = 0;
+                    D_801657F0 = 0;
+                    D_801657E8 = 1;
+                    D_80165800[0] = 1;
+                    D_80165800[1] = 1;
+                    D_8018D204 = (s32) 1;
+                }
+                playerHUD[playerId].raceCompleteBool = 1;
+                if (D_8018D114 == 2) {
+                    D_80165800[playerId] = 0;
+                }
+                if (IsYoshiValley()) {
+                    playerHUD[playerId].unk_81 = 1;
+                }
+                playerHUD[playerId].lap1CompletionTimeX = 0x0140;
+                playerHUD[playerId].lap2CompletionTimeX = 0x01E0;
+                playerHUD[playerId].lap3CompletionTimeX = 0x0280;
+                playerHUD[playerId].totalTimeX = 0x0320;
+                D_8016587C = (s32) 1;
+                if (D_8018D20C == 0) {
+                    CM_ActivateFinishLakitu(playerId); // func_80079054(playerId);
+                    D_8018D20C = 1;
+                    if (gPlayerCount == (s8) 1) {
+                        D_8018D1CC = 0x00000064;
                     }
-                    break;
-                case 2:                                  /* switch 1 */
-                    CM_ActivateFinalLapLakitu(playerId); // func_800790B4(playerId);
-                    break;
-                case 3: /* switch 1 */
-                    if ((D_8018D114 == 0) || (D_8018D114 == 1)) {
-                        gHUDModes = 0;
-                        D_801657E6 = 0;
-                        D_801657F0 = 0;
-                        D_801657E8 = 1;
-                        D_80165800[0] = 1;
-                        D_80165800[1] = 1;
-                        D_8018D204 = (s32) 1;
-                    }
-                    playerHUD[playerId].raceCompleteBool = 1;
-                    if (D_8018D114 == 2) {
-                        D_80165800[playerId] = 0;
-                    }
-                    if (IsYoshiValley()) {
-                        playerHUD[playerId].unk_81 = 1;
-                    }
-                    playerHUD[playerId].lap1CompletionTimeX = 0x0140;
-                    playerHUD[playerId].lap2CompletionTimeX = 0x01E0;
-                    playerHUD[playerId].lap3CompletionTimeX = 0x0280;
-                    playerHUD[playerId].totalTimeX = 0x0320;
-                    D_8016587C = (s32) 1;
-                    if (D_8018D20C == 0) {
-                        CM_ActivateFinishLakitu(playerId); // func_80079054(playerId);
-                        D_8018D20C = 1;
-                        if (gPlayerCount == (s8) 1) {
-                            D_8018D1CC = 0x00000064;
-                        }
-                    }
-                    break;
+                }
+            } else if (*huhthedeuce == finalLap && finalLap >= 2) {
+                CM_ActivateFinalLapLakitu(playerId); // func_800790B4(playerId);
+            } else if (*huhthedeuce < finalLap) {
+                CM_ActivateSecondLapLakitu(playerId); // func_80079084(playerId);
+                func_800C9060(playerId, SOUND_ARG_LOAD(0x19, 0x00, 0xF0, 0x15));
+                if ((IsLuigiRaceway()) && (D_80165898 == 0) && (gModeSelection != (s32) TIME_TRIALS)) {
+                    D_80165898 = 1;
+                }
             }
         }
     } else {

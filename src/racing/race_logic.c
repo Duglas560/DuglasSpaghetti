@@ -37,6 +37,8 @@ extern u16 D_802BA048;
 extern s32 D_8018D2AC;
 extern s32 D_802B91E0;
 
+u32 gTotalLaps = 6;
+
 u16 D_802BA030;
 u16 D_802BA032;
 
@@ -134,7 +136,7 @@ void func_8028E298(void) {
         }
         temp_a2 = gPathIndexByPlayerId[i];
 
-        temp_v0 = ((2 - gPlayers[i].lapCount) * gPathCountByPathIndex[temp_a2]);
+        temp_v0 = (((gTotalLaps - 1) - gPlayers[i].lapCount) * gPathCountByPathIndex[temp_a2]);
         temp_v0 += gPathCountByPathIndex[temp_a2] * (1.0f - gLapCompletionPercentByPlayerId[i]);
         temp_v0 /= 15.0f;
 
@@ -491,7 +493,7 @@ void func_8028EF28(void) {
             gPlayers[i].lapCount++;
 
             if ((gPlayers[i].type & PLAYER_HUMAN) != 0) {
-                if (gPlayers[i].lapCount == 3) {
+                if (gPlayers[i].lapCount == gTotalLaps) {
                     func_8028EEF0(i);
 
                     currentPosition = gPlayers[i].currentRank;
@@ -572,7 +574,7 @@ void func_8028EF28(void) {
                         }
                     }
 
-                } else if (gPlayers[i].lapCount == 2) {
+                } else if (gPlayers[i].lapCount == (gTotalLaps - 1)) {
                     if ((gPlayers[i].type & PLAYER_INVISIBLE_OR_BOMB) != 0) {
                         return;
                     }
@@ -581,7 +583,7 @@ void func_8028EF28(void) {
                         func_800CA49C((u8) i);
                     }
                 }
-            } else if (gPlayers[i].lapCount == 3) {
+            } else if (gPlayers[i].lapCount == gTotalLaps) {
                 func_8028EEF0(i);
                 if (gModeSelection == TIME_TRIALS) {
                     func_80005AE8(player);
@@ -808,7 +810,7 @@ void func_8028F970(void) {
     if (gEnableDebugMode) {
         if (gModeSelection != BATTLE) { // Skip laps
             if (gControllerOne->buttonPressed & U_JPAD) {
-                gLapCountByPlayerId[0] = 2;
+                gLapCountByPlayerId[0] = (gTotalLaps - 1);
                 play_sound2(SOUND_MENU_OPTION);
                 printf("[race_logic.c] [func_8028F970] Skipped laps for player 1\n");
             }

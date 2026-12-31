@@ -113,6 +113,7 @@ const char* gItemWindowTextures[] = { common_texture_item_window_none,
                                       common_texture_item_window_super_mushroom };
 
 u16* gHudLapTextures[] = { common_texture_hud_lap_1_on_3, common_texture_hud_lap_2_on_3,
+                           common_texture_hud_lap_3_on_3, common_texture_hud_lap_1_on_3, common_texture_hud_lap_2_on_3,
                            common_texture_hud_lap_3_on_3 };
 
 u16* gPortraitTLUTs[] = { common_tlut_portrait_mario, common_tlut_portrait_luigi,       common_tlut_portrait_yoshi,

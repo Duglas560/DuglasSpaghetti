@@ -15,6 +15,7 @@
 #include "camera.h"
 #include "memory.h"
 #include "racing/math_util.h"
+#include "racing/race_logic.h"
 #include "math_util_2.h"
 #include "objects.h"
 #include "waypoints.h"
@@ -2436,7 +2437,7 @@ void draw_simplified_lap_count(s32 playerId) {
 void func_8004E800(s32 playerId) {
     FrameInterpolation_RecordOpenChild("Player place HUD", playerId);
     if (playerHUD[playerId].unk_81 != 0) {
-        if (playerHUD[playerId].lapCount != 3) {
+        if (playerHUD[playerId].lapCount != gTotalLaps) {
             func_8004A384(playerHUD[playerId].rankX + playerHUD[playerId].slideRankX,
                           playerHUD[playerId].rankY + playerHUD[playerId].slideRankY, 0U,
                           playerHUD[playerId].rankScaling, 0x000000FF, D_800E55F8[D_8018CF98[playerId]], 0, 0x000000FF,
@@ -2456,7 +2457,7 @@ void func_8004E800(s32 playerId) {
 void func_8004E998(s32 playerId) {
     if (playerHUD[playerId].unk_81 != 0) {
         FrameInterpolation_RecordOpenChild("Player place HUD2", playerId);
-        if (playerHUD[playerId].lapCount != 3) {
+        if (playerHUD[playerId].lapCount != gTotalLaps) {
             func_8004A384(playerHUD[playerId].rankX + playerHUD[playerId].slideRankX,
                           playerHUD[playerId].rankY + playerHUD[playerId].slideRankY, 0U,
                           playerHUD[playerId].rankScaling, 0x000000FF,
@@ -2842,7 +2843,7 @@ void draw_lap_count(s16 lapX, s16 lapY, s8 lap) {
 }
 
 void func_8004FDB4(f32 arg0, f32 arg1, s16 arg2, s16 arg3, s16 characterId, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    if ((IsYoshiValley()) && (arg3 < 3) && (arg8 == 0)) {
+    if ((IsYoshiValley()) && (arg3 < gTotalLaps) && (arg8 == 0)) {
         func_80042330((s32) arg0, (s32) arg1, 0U, 1.0f);
         gSPDisplayList(gDisplayListHead++, D_0D007DB8);
         func_8004B35C(0x000000FF, 0x000000FF, 0x000000FF, D_8018D3E0);
@@ -2942,7 +2943,7 @@ s32 func_80050644(u16 arg0, s32* arg1, s32* arg2) {
     s32 thing = 0;
     s32 test = gLapCountByPlayerId[arg0];
 
-    if (test < 3) {
+    if (test < gTotalLaps) {
         if (gPlayerCountSelection1 == 1) {
             if (test >= 0) {
                 thing = (s32) (gLapCompletionPercentByPlayerId[arg0] * 928);
@@ -3022,31 +3023,36 @@ void func_800508C0(void) {
     }
     sp4C = func_80050644(var_s0, &sp54, &sp50);
     temp_v1 = gLapCountByPlayerId[var_s0];
+
     if (temp_v1 > 0) {
-        if (temp_v1 == 1) {
-            var_s0_2 = 0;
-            var_s1 = 0;
-            var_s2 = 0x000000FF;
-        } else {
-            if (temp_v1 == 2) {
+        switch ((temp_v1 - 1) % 3) {
+            case 0:
+                var_s0_2 = 0;
+                var_s1 = 0;
+                var_s2 = 0x00FF;
+                break;
+            case 1:
                 var_s0_2 = 0x00FF;
-                var_s1 = 0x000000FF;
+                var_s1 = 0x00FF;
                 var_s2 = 0;
-            } else {
+                break;
+            default:
                 var_s0_2 = 0x00FF;
                 var_s1 = 0;
                 var_s2 = 0;
-            }
+                break;
         }
         func_8004C024(0x0020, 0x0012, 0x0104, var_s0_2, var_s1, var_s2, 0x000000FF);
         func_8004C148(0x0124, 0x0012, 0x00CC, var_s0_2, var_s1, var_s2, 0x000000FF);
         func_8004C024(0x0020, 0x00DE, 0x0104, var_s0_2, var_s1, var_s2, 0x000000FF);
         func_8004C148(0x0020, 0x0012, 0x00CC, var_s0_2, var_s1, var_s2, 0x000000FF);
     }
-    if ((temp_v1 < 0) || (temp_v1 >= 3)) {
+
+    if ((temp_v1 < 0) || (temp_v1 >= gTotalLaps)) {
         return;
     }
-    switch (temp_v1) {
+
+    switch (temp_v1 % 3) {
         case 0:
             var_s0_2 = 0;
             var_s1 = 0;
@@ -3057,14 +3063,13 @@ void func_800508C0(void) {
             var_s1 = 0x00FF;
             var_s2 = 0;
             break;
-        case 2:
+        default:
             var_s0_2 = 0x00FF;
             var_s1 = 0;
             var_s2 = 0;
             break;
-        default:
-            break;
     }
+
     switch (sp4C) {
         case 1:
             func_8004C024(0x0020, 0x0012, sp54, var_s0_2, var_s1, var_s2, 0x000000FF);
@@ -3139,7 +3144,7 @@ void func_80050E34(s32 playerId, s32 arg1) {
     }
 
     FrameInterpolation_RecordOpenChild("progress_portraits", TAG_PORTRAITS( ((playerId & 0x7) << 8) |  ((characterId & 0x7) << 5) | (objectIndex & 0x1F) ));
-    if ((IsYoshiValley()) && (lapCount < 3)) {
+    if ((IsYoshiValley()) && (lapCount < gTotalLaps)) {
         gSPDisplayList(gDisplayListHead++, D_0D007DB8);
         gDPLoadTLUT_pal256(gDisplayListHead++, common_tlut_portrait_bomb_kart_and_question_mark);
         rsp_load_texture((u8*) common_texture_portrait_question_mark, 0x00000020, 0x00000020);

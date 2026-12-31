@@ -5,6 +5,7 @@
 #include <mk64.h>
 #include <stubs.h>
 
+
 #include "code_800029B0.h"
 #include "code_80005FD0.h"
 #include "code_80057C60.h"
@@ -32,6 +33,7 @@
 #include "engine/editor/Editor.h"
 #include "engine/tracks/Track.h"
 #include "engine/sky/Sky.h"
+#include "racing/race_logic.h"
 
 void init_hud(void) {
 
@@ -433,7 +435,7 @@ void func_8006FA94(void) {
     gHUDDisable = D_8018D214;
     D_801657AE = gHUDDisable;
     D_8018D20C = 0;
-    D_8018D320 = 3;
+    D_8018D320 = gTotalLaps;
     D_8018D2AC = 0;
     D_8018D2BC = 0;
     D_8018D2B4 = D_8018D2BC;
